@@ -28,6 +28,7 @@
   --scrim:rgba(10,24,19,.45);
   --display:"Source Serif 4", Georgia, "Times New Roman", serif;
   --body:"Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
   --radius:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -47,11 +48,11 @@
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.2;margin:0}
 h1{font-size:clamp(2rem,4.5vw,3rem)} h2{font-size:1.6rem} h3{font-size:1.2rem}
 p{margin:0}
 a{color:var(--sky)}
-button,.btn{font:inherit;font-weight:700;font-size:1.05rem;border-radius:8px;padding:.8rem 1.3rem;border:2px solid var(--green);background:var(--green);color:var(--green-ink);cursor:pointer;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none}
+button,.btn{font:inherit;font-weight:600;font-size:1.05rem;border-radius:8px;padding:.8rem 1.3rem;border:2px solid var(--green);background:var(--green);color:var(--green-ink);cursor:pointer;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none}
 .btn.ghost,button.ghost{background:transparent;color:var(--green)}
 button.small,.btn.small{min-height:44px;padding:.45rem 1rem;font-size:.98rem}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -60,6 +61,7 @@ button.linkrow{background:none;border:0;color:inherit;padding:0;min-height:0;dis
 button.linkrow:hover b{color:var(--green);text-decoration:underline}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sm-only{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .small{font-size:.92rem} .spread{justify-content:space-between} .grow{flex:1 1 220px;min-width:0} .min0{min-width:0}
 
@@ -72,23 +74,26 @@ button.linkrow:hover b{color:var(--green);text-decoration:underline}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 .topin{display:flex;align-items:center;gap:.75rem 1rem;flex-wrap:wrap;padding-block:.75rem}
 .brand{display:flex;align-items:center;gap:.7rem;margin-right:auto;text-decoration:none;color:var(--ink)}
-.brand b{font-family:var(--display);font-size:1.35rem;display:block;line-height:1.1}
+.brand b{font-family:var(--display);font-weight:600;font-size:1.35rem;display:block;line-height:1.1}
 .brand small{color:var(--muted);font-size:.85rem}
 nav.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
-nav.tabs a{padding:.6rem .95rem;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;border:2px solid transparent}
-nav.tabs a[aria-current="page"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+nav.tabs a{padding:.6rem .95rem;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;border:2px solid transparent;transition:background-color .15s,color .15s}
+nav.tabs a:hover{background:var(--bg)}
+nav.tabs a[aria-current="page"]{background:var(--green-soft);border-color:transparent;color:var(--green);font-weight:600}
 .acct{display:flex;align-items:center;gap:.7rem}
 .acct span{display:grid;line-height:1.2;font-size:.95rem} .acct small{color:var(--muted)}
 
 main{padding-block:2rem 4rem}
 section.view{display:grid;gap:2rem}
 .lede{font-size:1.2rem;color:var(--muted);max-width:62ch}
-.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;font-weight:700;color:var(--green)}
+.eyebrow{font-size:1rem;font-weight:500;color:var(--green)}
+/* signature: plat-map lot tag */
+.lot{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.8rem;font-weight:500;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:.05rem .4rem;line-height:1.5;white-space:nowrap;vertical-align:middle}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.25rem}
 .stack{display:grid;gap:.9rem;align-content:start} .row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
 .muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums}
-.pill{display:inline-block;font-size:.88rem;font-weight:700;padding:.2rem .7rem;border-radius:999px;white-space:nowrap}
+.pill{display:inline-block;font-size:.85rem;font-weight:600;padding:.15rem .55rem;border-radius:6px;white-space:nowrap}
 .p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-info{background:var(--sky-soft);color:var(--sky)} .p-neutral{background:var(--line);color:var(--ink)}
 .list{list-style:none;padding:0;margin:0;display:grid}
 .list li{padding-block:.8rem;border-top:1px solid var(--line);display:grid;gap:.2rem}
@@ -104,7 +109,7 @@ section.view{display:grid;gap:2rem}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
 .quick button,.quick a{display:grid;gap:.3rem;justify-content:stretch;text-align:left;padding:1.2rem;border-radius:var(--radius);border:2px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:400}
 .quick button:hover,.quick a:hover{border-color:var(--green)}
-.quick b{font-size:1.15rem}
+.quick b{font-size:1.15rem;font-weight:600}
 
 /* dashboard */
 .myhome{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:1.5rem;align-items:center}
@@ -112,10 +117,10 @@ section.view{display:grid;gap:2rem}
 .tile h2{display:flex;align-items:center;gap:.6rem}
 .ico{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);flex:none}
 .ico svg{width:22px;height:22px}
-.dues-amt{font-family:var(--display);font-size:2.6rem;font-weight:700;line-height:1}
+.dues-amt{font-family:var(--display);font-size:2.8rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0}
-.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
-details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:44px;display:flex;align-items:center}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
+details summary{cursor:pointer;font-weight:600;color:var(--green);min-height:44px;display:flex;align-items:center}
 .files{display:flex;gap:.5rem;flex-wrap:wrap}
 button.file,.file{display:inline-flex;gap:.45rem;align-items:center;padding:.45rem .85rem;border:1px solid var(--line);border-radius:8px;font-size:.95rem;font-weight:400;background:var(--bg);color:var(--ink);min-height:44px}
 button.file:hover{border-color:var(--green)}
@@ -127,11 +132,11 @@ button.file:hover{border-color:var(--green)}
 .mini{width:84px;aspect-ratio:16/11;flex:none;border-radius:6px;display:block;object-fit:cover}
 
 /* forms */
-label{font-weight:700;display:block;margin-bottom:.3rem}
+label{font-weight:600;display:block;margin-bottom:.3rem}
 input,select,textarea{font:inherit;width:100%;padding:.7rem .8rem;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:52px}
 textarea{min-height:110px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:.75rem;min-width:0}
-legend{font-weight:700;margin-bottom:.4rem;padding:0}
+legend{font-weight:600;margin-bottom:.4rem;padding:0}
 .choice{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;border:2px solid var(--line);border-radius:10px;padding:1rem;cursor:pointer;font-weight:400;margin:0}
 .choice:has(input:checked){border-color:var(--green);background:var(--green-soft)}
 .choice input,.check input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--green);flex:none}
@@ -155,25 +160,36 @@ button.fromchip{color:var(--ink);border:0;font-weight:400;justify-content:flex-s
 .timeline li{position:relative}
 .timeline li::before{content:"";position:absolute;left:calc(-1.2rem - 8px);top:.45rem;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--green)}
 .photos{display:flex;gap:.5rem;flex-wrap:wrap}
-.ph{width:120px;max-width:100%;aspect-ratio:4/3;border-radius:6px;background:linear-gradient(135deg,var(--green-soft),var(--sky-soft));display:grid;place-items:center;font-size:.8rem;color:var(--muted);text-align:center;padding:.3rem}
+.ph{width:120px;max-width:100%;aspect-ratio:4/3;border-radius:6px;background:var(--green-soft);display:grid;place-items:center;font-size:.8rem;color:var(--muted);text-align:center;padding:.3rem}
 
 /* board */
 .seg{display:flex;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.7rem}
 .seg button{background:transparent;color:var(--ink);border-color:transparent;min-height:48px}
 .seg button[aria-pressed="true"]{background:var(--green-soft);color:var(--green);border-color:var(--green)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem}
-.kpi b{font-family:var(--display);font-size:2rem;display:block;font-variant-numeric:tabular-nums}
+.kpi b{font-family:var(--display);font-weight:600;font-size:2rem;display:block;font-variant-numeric:tabular-nums}
+button.kpi{display:grid;gap:.15rem;justify-content:stretch;align-content:start;text-align:left;font-weight:400;color:var(--ink);border:1px solid var(--line);min-height:0;transition:border-color .15s}
+button.kpi:hover{border-color:var(--green)}
+.todo{list-style:none;margin:0;padding:0;display:grid}
+.todo li{border-top:1px solid var(--line)}.todo li:first-child{border-top:0}
+.todo button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;color:var(--ink);font-weight:400;padding:.7rem 0;min-height:52px;text-align:left;border-radius:4px}
+.todo button:hover span:first-child{color:var(--green);text-decoration:underline}
+.todo .n{font-family:var(--display);font-weight:600;font-size:1.35rem;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.todo .n.bad{color:var(--bad)}
+.allclear{display:flex;gap:.6rem;align-items:center;color:var(--ok)}
+.acts-h{font-size:1rem;font-family:var(--body);font-weight:600;color:var(--muted);margin:0}
+.tabcount{font-family:var(--mono);font-size:.8rem;font-weight:500;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 .35rem;margin-left:.15rem}
 .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--green)}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:.65rem .6rem;border-bottom:1px solid var(--line)}
-th{font-size:.88rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+th{font-size:.92rem;font-weight:500;color:var(--muted)}
 .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.75rem}
-.admin-actions button{justify-content:flex-start;background:var(--surface);color:var(--ink);border-color:var(--line)}
+.admin-actions button{justify-content:flex-start;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500;transition:border-color .15s}
 .admin-actions button:hover{border-color:var(--green)}
 .admin-actions svg{width:20px;height:20px;color:var(--green);flex:none}
-.lock{display:flex;gap:.6rem;align-items:center;background:var(--sky-soft);color:var(--sky);padding:.7rem 1rem;border-radius:8px;font-weight:700}
+.lock{display:flex;gap:.6rem;align-items:center;background:var(--sky-soft);color:var(--sky);padding:.7rem 1rem;border-radius:8px;font-weight:600}
 .toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:flex-end}
 .toolbar select{width:auto;max-width:100%}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:1rem}
@@ -187,7 +203,7 @@ button.pcard:hover{border-color:var(--green)}
 
 /* drawer */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--surface);z-index:50;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18);padding-top:env(safe-area-inset-top,0px);visibility:hidden}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--surface);z-index:50;transform:translateX(105%);transition:transform .25s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18);padding-top:env(safe-area-inset-top,0px);visibility:hidden}
 .drawer.open{transform:none;visibility:visible}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem;padding-left:1.25rem;padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
 .drawer-head h2{font-size:1.45rem;outline:none}
@@ -195,10 +211,10 @@ button.pcard:hover{border-color:var(--green)}
 .drawer-body{overflow-y:auto;padding-block:1.25rem calc(2rem + env(safe-area-inset-bottom,0px));padding-left:1.25rem;padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1.1rem;align-content:start;flex:1}
 .receipt{border:2px dashed var(--line);border-radius:10px;padding:1.2rem;display:grid;gap:.8rem}
 .receipt td:last-child,.receipt td:first-child{white-space:nowrap}
-.stamp{justify-self:start;border:3px solid var(--ok);color:var(--ok);font-weight:700;padding:.15rem .8rem;border-radius:6px;letter-spacing:.12em;transform:rotate(-4deg)}
+.stamp{justify-self:start;border:2px solid var(--ok);color:var(--ok);font-weight:600;padding:.15rem .8rem;border-radius:6px}
 .checkout{border:2px solid var(--line);border-radius:10px;padding:1.2rem;display:grid;gap:.8rem;background:var(--bg)}
 .lockline{display:flex;gap:.5rem;align-items:center;color:var(--muted);font-size:.92rem}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:.85rem 1.2rem;border-radius:10px;font-weight:700;width:max-content;max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:.85rem 1.2rem;border-radius:10px;font-weight:500;width:max-content;max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
 footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.95rem}
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 
@@ -223,11 +239,20 @@ html{-webkit-text-size-adjust:100%}
   #acct .acct{justify-content:space-between}
   #acct>button{width:100%}
   .install-nav:not([hidden]){display:inline-flex!important;width:100%}
-  .seg{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .seg button{flex:none}
 }
 @media (max-width:640px){
   body{font-size:17px}
+  .seg.boardtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+  .seg.boardtabs button{min-height:48px;padding:.35rem .4rem;font-size:.95rem;line-height:1.2;white-space:normal}
+  .filters.big-only{display:none}
+  .sm-only{display:block!important}
+  table.fit{min-width:0}
+  .myhome>div:first-child{display:none}
+  .myhome h1{font-size:1.75rem}
+  .kpis{grid-template-columns:1fr 1fr;gap:.6rem}
+  .kpi{padding:.9rem}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .pcard b{font-size:.95rem}
   main{padding-block:1.25rem 3rem}
   section.view{gap:1.25rem}
   .card{padding:1.1rem}
@@ -238,6 +263,10 @@ html{-webkit-text-size-adjust:100%}
   .kpi b{font-size:1.6rem}
   .drawer-body,.drawer-head{padding-left:max(16px,env(safe-area-inset-left,0px))}
   .toolbar>div{flex:1 1 100%}
+  .quick{grid-template-columns:1fr 1fr;gap:.6rem}
+  .quick button,.quick a{padding:.85rem}
+  .quick b{font-size:1.02rem}
+  .quick .muted{font-size:.9rem}
   .toolbar select{width:100%}
 }
 body{margin:0}
@@ -260,9 +289,9 @@ img{max-width:100%}
 <section class="view" id="v-home">
   <div class="hero">
     <div class="stack">
-      <p class="eyebrow">Welcome, neighbors</p>
-      <h1>Everything about our neighborhood, in one place.</h1>
-      <p class="lede">Pay dues, read board news, report a problem, and follow neighborhood projects. Built to be simple on any phone or computer.</p>
+      <p class="eyebrow">Stillwater Crossings Homeowners Association</p>
+      <h1>Dues, board news and neighborhood projects in one place</h1>
+      <p class="lede">Pay your dues, report a streetlight or pothole, and see what the board is working on. Works on any phone or computer.</p>
       <div class="row" id="heroBtns"></div>
     </div>
     <div class="hero-map">
@@ -272,7 +301,7 @@ img{max-width:100%}
         <path d="M352 30 L362 310" style="stroke:var(--surface)" stroke-width="14"/>
         <path d="M200 34 L196 90 M60 95 H330 M196 90 C196 160 170 210 60 270 M196 120 C230 170 260 210 300 230 L362 232 M120 95 L150 230 M220 150 H300" fill="none" style="stroke:var(--surface)" stroke-width="13" stroke-linecap="round"/>
         <circle cx="196" cy="95" r="12" style="fill:var(--surface)"/>
-        <g style="fill:var(--green)" opacity=".8">
+        <g style="fill:var(--surface);stroke:var(--green)" stroke-width="1.5">
           <rect x="230" y="105" width="14" height="11" rx="2"/><rect x="252" y="105" width="14" height="11" rx="2"/><rect x="274" y="105" width="14" height="11" rx="2"/><rect x="296" y="76" width="14" height="11" rx="2"/><rect x="230" y="76" width="14" height="11" rx="2"/>
           <rect x="160" y="190" width="14" height="11" rx="2"/><rect x="138" y="205" width="14" height="11" rx="2"/><rect x="116" y="222" width="14" height="11" rx="2"/><rect x="94" y="238" width="14" height="11" rx="2"/><rect x="210" y="185" width="14" height="11" rx="2"/><rect x="232" y="200" width="14" height="11" rx="2"/><rect x="254" y="214" width="14" height="11" rx="2"/>
           <rect x="230" y="160" width="14" height="11" rx="2"/><rect x="256" y="160" width="14" height="11" rx="2"/><rect x="130" y="130" width="14" height="11" rx="2"/><rect x="100" y="104" width="14" height="11" rx="2"/>
@@ -635,7 +664,7 @@ function locked(title,text){return `<div class="card stack lockcard"><p class="e
 async function renderDash(){
   const el=$('#v-dashboard');
   if(!A.session){el.innerHTML=locked('Sign in to see your home','Your dues, reports and HOA documents are linked to your address.');return}
-  if(!A.homes.length){el.innerHTML=`<div class="card stack lockcard"><p class="eyebrow">Almost there</p><h1>${A.me?esc(greet()+', '+A.me.name.split(' ')[0]+'.'):'Link your home'}</h1><p class="lede">${isStaff()?'Your board account isn’t linked to a home. If you live in '+HOA.name+', a board member can link you from the home’s profile, or you can use the code from your letter.':'Your login isn’t linked to a home yet. Use the code from the letter the board mailed to your house, or ask the board for access.'}</p><div class="row"><button data-act="nohome">Enter my code</button><button class="ghost" data-act="reqaccess">Request access</button>${isStaff()?'<a class="btn ghost" href="#board">Go to the board dashboard</a>':''}</div></div>`;return}
+  if(!A.homes.length){el.innerHTML=`<div class="card stack lockcard"><p class="eyebrow">Almost there</p><h1>${'Link your home'}</h1><p class="lede">${isStaff()?'Your board account isn’t linked to a home. If you live in '+HOA.name+', a board member can link you from the home’s profile, or you can use the code from your letter.':'Your login isn’t linked to a home yet. Use the code from the letter the board mailed to your house, or ask the board for access.'}</p><div class="row"><button data-act="nohome">Enter my code</button><button class="ghost" data-act="reqaccess">Request access</button>${isStaff()?'<a class="btn ghost" href="#board">Go to the board dashboard</a>':''}</div></div>`;return}
   el.innerHTML='<p class="muted">Loading your home…</p>';
   const h=myHome(),p=h.properties,owner=h.relation!=='resident';
   const [bal,pays,people,anns,evs,docs,iss,years,photo]=await Promise.all([
@@ -655,22 +684,22 @@ async function renderDash(){
   const homePick=A.homes.length>1?`<div><label for="home-pick">Home</label><select id="home-pick">${A.homes.map(x=>`<option value="${x.property_id}" ${x.property_id===A.homeId?'selected':''}>${esc(x.properties.address)}</option>`).join('')}</select></div>`:'';
   el.innerHTML=`
   <div class="card myhome"><div>${houseArt(p,'thumb',photo)}</div>
-    <div class="stack min0"><p class="eyebrow">My Home${p.lot?' · Lot '+esc(p.lot):''}</p><h1>${greet()}, ${esc(A.me.name.split(' ')[0])}.</h1><p class="lede">${esc(p.address)}${HOA.cityLine?', '+esc(HOA.cityLine):''}</p>
+    <div class="stack min0" style="gap:.5rem"><p class="eyebrow">My home ${p.lot?'<span class="lot">Lot '+esc(p.lot)+'</span>':''}</p><h1>${esc(p.address)}</h1><p class="muted">${HOA.cityLine?esc(HOA.cityLine):''}</p>
     <p class="muted">On this account: ${names}</p>${homePick}
     <div class="row"><button class="ghost small" data-act="household">People on this account</button>${owner?'<button class="ghost small" data-act="selling">I’m selling my home</button>':''}</div></div></div>
   <div class="grid2">
-    <div class="card tile stack"><h2><span class="ico">${ICON.mega}</span>Community Announcements</h2>
-      ${anns.length?`<ul class="list">${anns.map(a=>`<li><button class="linkrow" data-act="ann" data-id="${a.id}"><span class="row">${a.important?'<span class="pill p-bad">Important</span>':''}<span class="date">${fmtD(a.published_at)}</span></span><b>${esc(a.title)}</b></button></li>`).join('')}</ul><button class="ghost" data-act="allann">See all announcements</button>`:'<p class="muted">No announcements yet.</p>'}</div>
-    ${owner?`<div class="card tile stack"><h2><span class="ico">${ICON.card}</span>My HOA Dues</h2>
+    ${owner?`<div class="card tile stack"><h2><span class="ico">${ICON.card}</span>Dues</h2>
       <div class="row"><span class="dues-amt num">${money(Math.max(0,balance))}</span>${pill}</div>
       <dl class="kv num">${nextYear?`<dt>${nextYear.year} dues</dt><dd>${money(nextYear.amount)}</dd><dt>Due date</dt><dd>${fmtD(nextYear.due_date)}</dd>`:''}${pastDue>0?`<dt>Past due now</dt><dd>${money(pastDue)}</dd>`:''}<dt>Last payment</dt><dd>${lastPaid?`${fmtD(lastPaid.received_on)} · ${methodLabel(lastPaid.method)}`:'None on file'}</dd></dl>
-      <button data-act="pay">Pay Now</button>
+      <button data-act="pay">${balance>0?'Pay '+money(balance):'Pay dues'}</button>
       <details><summary>Payment history &amp; receipts</summary>${pays.length?`<ul class="list num">${pays.map(x=>`<li><span class="row spread"><b>${x.applies_to_year?x.applies_to_year+' dues · ':''}${money(x.amount)}</b><button class="textbtn" data-pay="${x.id}">${x.status==='succeeded'?'Receipt':esc(x.status)}</button></span><span class="date">${fmtD(x.received_on)} · ${methodLabel(x.method)}</span></li>`).join('')}</ul>`:'<p class="muted">No payments on file yet.</p>'}</details></div>`:''}
-    <div class="card tile stack"><h2><span class="ico">${ICON.warn}</span>Report an Issue</h2>
+    <div class="card tile stack"><h2><span class="ico">${ICON.warn}</span>Report an issue</h2>
       <p class="muted">Streetlight out, a pothole, a rule problem? Send it to the board. It's linked to your home, and only the board can see it.</p>
       <button data-act="report">Report an issue</button>
       <div class="stack"><b>My reports</b>${iss.length?`<ul class="list">${iss.map(i=>{const u=(i.issue_updates||[]).filter(x=>!x.internal).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];return `<li><button class="linkrow" data-act="myissue" data-id="${i.id}"><span class="row spread"><span>#${i.id} ${esc(i.category)}</span><span class="pill ${ISTAT[i.status]}">${esc(i.status)}</span></span><span class="date">${fmtD(i.created_at)}${u?' · latest: '+esc(u.body.slice(0,60))+(u.body.length>60?'…':''):''}</span></button></li>`}).join('')}</ul>`:'<p class="muted">You haven’t sent any reports.</p>'}</div></div>
-    <div class="card tile stack"><h2><span class="ico">${ICON.cal}</span>Events &amp; Meetings</h2>
+    <div class="card tile stack"><h2><span class="ico">${ICON.mega}</span>Announcements</h2>
+      ${anns.length?`<ul class="list">${anns.map(a=>`<li><button class="linkrow" data-act="ann" data-id="${a.id}"><span class="row">${a.important?'<span class="pill p-bad">Important</span>':''}<span class="date">${fmtD(a.published_at)}</span></span><b>${esc(a.title)}</b></button></li>`).join('')}</ul><button class="ghost" data-act="allann">See all announcements</button>`:'<p class="muted">No announcements yet.</p>'}</div>
+    <div class="card tile stack"><h2><span class="ico">${ICON.cal}</span>Meetings and events</h2>
       ${evs.length?`<ul class="list">${evs.map(e=>`<li><button class="linkrow" data-act="event" data-id="${e.id}"><span class="date">${evWhen(e)}</span><b>${esc(e.title)}</b>${e.agenda?.length?'<span class="muted small">Agenda posted</span>':''}</button></li>`).join('')}</ul>`:'<p class="muted">Nothing on the calendar yet.</p>'}
       <div class="row"><button class="ghost" data-act="events">Full calendar</button><button class="ghost" data-act="docs" data-cat="Minutes">Meeting minutes</button></div></div>
   </div>
@@ -683,9 +712,9 @@ async function renderProjects(){
   const el=$('#v-projects'),board=boardOK();
   const list=await q(sb.from('projects').select('*,project_updates(id,update_date,body,created_at),project_files(id,storage_path,file_name,kind)').order('sort').order('created_at',{ascending:false}));
   const n=f=>list.filter(p=>f==='all'||PF[p.status]===f).length;
-  el.innerHTML=`<div class="row spread"><div class="stack min0"><p class="eyebrow">Community Projects</p><h1>What's being worked on</h1></div>${board?'<div class="row"><button data-act="b-newproj">Start a new project</button>'+(list.length?'<button class="ghost" data-act="b-proj">Add an update</button>':'')+'</div>':''}</div>
+  el.innerHTML=`<div class="row spread"><div class="stack min0"><h1>Community projects</h1></div>${board?'<div class="row"><button data-act="b-newproj">Start a new project</button>'+(list.length?'<button class="ghost" data-act="b-proj">Add an update</button>':'')+'</div>':''}</div>
   <p class="lede">Every update is dated and posted by a board member, so you can see exactly where things stand.</p>
-  ${list.length?`<div class="filters" role="group" aria-label="Filter by status">${[['all','All'],['progress','In Progress'],['developer','Awaiting Developer'],['done','Completed']].map(([k,t])=>`<button data-act="pfilt" data-f="${k}" aria-pressed="${projFilter===k}">${t} (${n(k)})</button>`).join('')}</div>`:''}
+  ${list.length?`<div class="filters" role="group" aria-label="Filter by status">${[['all','All'],['progress','In progress'],['developer','Waiting on developer'],['done','Completed']].map(([k,t])=>`<button data-act="pfilt" data-f="${k}" aria-pressed="${projFilter===k}">${t} (${n(k)})</button>`).join('')}</div>`:''}
   <div class="stack">${list.length?list.filter(p=>projFilter==='all'||PF[p.status]===projFilter).map(p=>{const ups=(p.project_updates||[]).sort((a,b)=>a.update_date<b.update_date?1:-1);return `
   <article class="card proj">
     <div class="proj-head"><div class="stack min0" style="gap:.3rem"><span class="muted">${esc(p.category||'')}${!p.is_public?' · Homeowners only':''}</span><h2>${esc(p.title)}</h2></div><span class="pill ${PSTAT[p.status]}">${esc(p.status)}</span></div>
@@ -702,10 +731,12 @@ async function renderProjects(){
 let boardTab='overview',propFilter={q:'',street:'',status:'all'},issueFilter='open',BC={props:[],bal:{},photos:{}};
 async function renderBoard(){
   const el=$('#v-board');
-  if(!isStaff()){el.innerHTML=`<div class="card stack lockcard"><p class="eyebrow">Members only</p><h1>Board members only</h1><p class="lede">This area is for board members.</p></div>`;return}
+  if(!isStaff()){el.innerHTML=`<div class="card stack lockcard"><h1>Board members only</h1><p class="lede">This area is for board members.</p></div>`;return}
   const tabs=[['overview','Overview'],['properties','Properties'],['issues','Reports'],['access','Access &amp; moves'],['settings','Settings']];
-  el.innerHTML=`<div class="row spread"><div class="stack min0"><p class="eyebrow">Board Administration</p><h1>Board dashboard</h1></div><div class="lock">${ICON.lock}${esc(A.me.name)} · ${esc(roleLabel(A.me))}</div></div>
-  <div class="seg" role="group" aria-label="Board sections">${tabs.map(([k,t])=>`<button data-act="b-tab" data-t="${k}" aria-pressed="${boardTab===k}">${t}</button>`).join('')}</div>
+  const [rq,sl,nw]=await Promise.all([q(sb.from('access_requests').select('id').eq('status','pending')),q(sb.from('property_sales').select('id').in('status',['reported','scheduled'])),q(sb.from('issues').select('id').eq('status','New'))]).catch(()=>[[],[],[]]);
+  const cnt={access:rq.length+sl.length,issues:nw.length};
+  el.innerHTML=`<h1>Board</h1>
+  <div class="seg boardtabs" role="group" aria-label="Board sections">${tabs.map(([k,t])=>`<button data-act="b-tab" data-t="${k}" aria-pressed="${boardTab===k}">${t}${cnt[k]?`<span class="tabcount" aria-label="${cnt[k]} waiting">${cnt[k]}</span>`:''}</button>`).join('')}</div>
   <div id="boardBody" class="stack" style="gap:2rem"><p class="muted">Loading…</p></div>`;
   const body=$('#boardBody');
   if(boardTab==='overview')body.innerHTML=await boardOverview();
@@ -725,26 +756,35 @@ const people=p=>(p.property_members||[]).filter(isActive);
 const hasLogin=p=>people(p).some(l=>l.members?.auth_user_id&&l.relation!=='resident');
 async function boardOverview(){
   const yr=new Date().getFullYear();
-  const [props,bals,openIss,acts,pays,openCount]=await Promise.all([
+  const [props,bals,openIss,acts,pays,openCount,reqs,sales,unInv]=await Promise.all([
     q(sb.from('properties').select('id,address,lot,status')),q(sb.from('property_balances').select('*')),
     q(sb.from('issues').select('id,category,status,created_at,properties(address)').neq('status','Resolved').order('created_at',{ascending:false}).limit(6)),
     q(sb.from('activity_log').select('*').order('created_at',{ascending:false}).limit(10)),
     q(sb.from('payments').select('amount').eq('status','succeeded').gte('received_on',yr+'-01-01')),
-    sb.from('issues').select('id',{count:'exact',head:true}).neq('status','Resolved')]);
+    sb.from('issues').select('id',{count:'exact',head:true}).neq('status','Resolved'),
+    q(sb.from('access_requests').select('id').eq('status','pending')),q(sb.from('property_sales').select('id').in('status',['reported','scheduled'])),
+    q(sb.from('members').select('id,email,invited_at').eq('access','board').is('auth_user_id',null))]);
   const byId=Object.fromEntries(props.map(p=>[p.id,p])),od=bals.filter(b=>Number(b.past_due)>0).sort((a,b)=>b.past_due-a.past_due),out=od.reduce((s,b)=>s+Number(b.past_due),0),coll=pays.reduce((s,x)=>s+Number(x.amount),0);
   return `${props.length?'':`<div class="note stack"><b>Start by adding the homes.</b><span>Import the county property list or add homes one at a time. Dues, logins and reports all hang off each home.</span><div class="row"><button class="small" data-act="b-import">Import property list</button><button class="ghost small" data-act="b-addprop">Add a property</button></div></div>`}
+  ${(()=>{const nNew=openIss.filter(i=>i.status==='New').length,nInv=unInv.filter(m=>!m.invited_at).length;
+    const rows=[[nNew,nNew===1?'New report to answer':'New reports to answer','data-act="b-tab" data-t="issues"',0],[reqs.length,reqs.length===1?'Access request to approve':'Access requests to approve','data-act="b-tab" data-t="access"',0],
+      [sales.length,sales.length===1?'Home sale in progress':'Home sales in progress','data-act="b-tab" data-t="access"',0],[od.length,od.length===1?'Home past due on dues':'Homes past due on dues','data-act="b-tab" data-t="properties" data-f="overdue"',1],
+      [nInv,nInv===1?'Board member not invited yet':'Board members not invited yet','data-act="b-tab" data-t="access"',0]].filter(r=>r[0]>0);
+    return `<div class="card stack"><h2>Needs attention</h2>${rows.length?`<ul class="todo">${rows.map(([n,t,a,bad])=>`<li><button ${a}><span>${t}</span><span class="n${bad?' bad':''}">${n}</span></button></li>`).join('')}</ul>`:`<p class="allclear">${ICON.check}Nothing is waiting on the board right now</p>`}</div>`})()}
   <div class="kpis">
     <div class="card kpi"><span class="muted">Homes</span><b>${props.length}</b><span class="muted">${props.filter(p=>p.status==='occupied').length} occupied</span></div>
-    <div class="card kpi"><span class="muted">Past-due homes</span><b ${od.length?'style="color:var(--bad)"':''}>${od.length}</b><span class="muted num">${money0(out)} outstanding</span></div>
-    <div class="card kpi"><span class="muted">Open reports</span><b>${openCount.count??openIss.length}</b><span class="muted">${openIss.filter(i=>i.status==='New').length} new</span></div>
-    <div class="card kpi"><span class="muted">Collected in ${yr}</span><b>${money0(coll)}</b><span class="muted">${pays.length} payments</span></div>
+    <button class="card kpi" data-act="b-tab" data-t="properties" data-f="overdue"><span class="muted">Past-due homes</span><b ${od.length?'style="color:var(--bad)"':''}>${od.length}</b><span class="muted num">${money0(out)} outstanding</span></button>
+    <button class="card kpi" data-act="b-tab" data-t="issues"><span class="muted">Open reports</span><b>${openCount.count??openIss.length}</b><span class="muted">${openIss.filter(i=>i.status==='New').length} new</span></button>
+    <div class="card kpi"><span class="muted">Collected in ${yr}</span><b>${money0(coll)}</b><span class="muted">${pays.length} ${pays.length===1?'payment':'payments'}</span></div>
   </div>
-  <div class="card stack"><h2>Quick actions</h2><div class="admin-actions">
-    <button data-act="b-post">${ICON.plus}Post announcement</button><button data-act="b-newproj">${ICON.plus}Start a new project</button><button data-act="b-proj">${ICON.plus}Add project update</button><button data-act="b-event">${ICON.plus}Add meeting or event</button>
-    <button data-act="b-upload">${ICON.up}Upload a document</button><button data-act="b-check">${ICON.check}Record a payment</button><button data-act="b-addprop">${ICON.plus}Add a property</button><button data-act="b-tab" data-t="settings">${ICON.card}Dues &amp; billing</button>
+  <div class="card stack"><h2>Quick actions</h2>
+    <h3 class="acts-h">Share with neighbors</h3><div class="admin-actions">
+    <button data-act="b-post">${ICON.plus}Post announcement</button><button data-act="b-event">${ICON.plus}Add meeting or event</button><button data-act="b-proj">${ICON.plus}Add project update</button><button data-act="b-newproj">${ICON.plus}Start a new project</button><button data-act="b-upload">${ICON.up}Upload a document</button></div>
+    <h3 class="acts-h">Dues and homes</h3><div class="admin-actions">
+    <button data-act="b-check">${ICON.check}Record a payment</button><button data-act="b-tab" data-t="settings">${ICON.card}Dues &amp; billing</button><button data-act="b-addprop">${ICON.plus}Add a property</button>
   </div></div>
   <div class="grid2">
-    <div class="card stack min0"><h2>Past-due homes</h2>${od.length?`<div class="tablewrap"><table><thead><tr><th>Address</th><th>Lot</th><th>Past due</th></tr></thead><tbody>${od.slice(0,8).map(b=>{const p=byId[b.property_id];return p?`<tr><td><button class="textbtn" data-act="b-prop" data-id="${p.id}">${esc(p.address)}</button></td><td>${esc(p.lot??'')}</td><td>${money(b.past_due)}</td></tr>`:''}).join('')}</tbody></table></div>${od.length>8?`<button class="textbtn" style="justify-self:start" data-act="b-tab" data-t="properties" data-f="overdue">View all ${od.length}</button>`:''}`:'<p class="muted">No past-due homes.</p>'}</div>
+    <div class="card stack min0"><h2>Past-due homes</h2>${od.length?`<div class="tablewrap"><table class="fit"><thead><tr><th>Address</th><th>Lot</th><th>Past due</th></tr></thead><tbody>${od.slice(0,8).map(b=>{const p=byId[b.property_id];return p?`<tr><td><button class="textbtn" data-act="b-prop" data-id="${p.id}">${esc(p.address)}</button></td><td>${esc(p.lot??'')}</td><td>${money(b.past_due)}</td></tr>`:''}).join('')}</tbody></table></div>${od.length>8?`<button class="textbtn" style="justify-self:start" data-act="b-tab" data-t="properties" data-f="overdue">View all ${od.length}</button>`:''}`:'<p class="muted">No past-due homes.</p>'}</div>
     <div class="card stack min0"><div class="row spread"><h2>Reports to review</h2><button class="textbtn" data-act="b-tab" data-t="issues">See all</button></div>${openIss.length?`<ul class="list">${openIss.map(i=>`<li><button class="linkrow" data-act="b-issue" data-id="${i.id}"><span class="row spread"><b>#${i.id} ${esc(i.category)}</b><span class="pill ${ISTAT[i.status]}">${esc(i.status)}</span></span><span class="date">${fmtD(i.created_at)} · ${esc(i.properties?.address||'')}</span></button></li>`).join('')}</ul>`:'<p class="muted">No open reports.</p>'}</div>
   </div>
   <div class="card stack"><h2>Activity log</h2><p class="muted small">Every board change is recorded with who made it.</p>${acts.length?`<ul class="list">${acts.map(a=>`<li><span class="date">${fmtDT(a.created_at)}</span><span><b>${esc(a.actor||'')}</b> · ${esc(a.event)}</span></li>`).join('')}</ul>`:'<p class="muted">Nothing yet.</p>'}</div>`;
@@ -765,15 +805,17 @@ async function boardProps(){
   return `<div class="row spread"><p class="muted" style="max-width:62ch">Every home has a profile. Dues are billed to the home and each owner's login is linked to it.</p><div class="row"><button class="ghost small" data-act="b-addprop">Add a property</button><button class="ghost small" data-act="b-import">Import list</button></div></div>
   <div class="toolbar"><div class="grow"><label for="pq">Search</label><input id="pq" type="search" placeholder="Address, lot or owner" value="${esc(propFilter.q)}"></div>
     <div><label for="pstreet">Street</label><select id="pstreet"><option value="">All streets</option>${streets.map(s=>`<option ${propFilter.street===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div></div>
-  <div class="filters" role="group" aria-label="Filter properties">${[['all','All'],['occupied','Occupied'],['construction','Under construction'],['lot','Vacant lots'],['overdue','Past due'],['nologin','No owner login'],['nophoto','Needs photo']].map(([k,t])=>`<button data-act="b-pfilter" data-f="${k}" aria-pressed="${propFilter.status===k}">${t} (${c(k)})</button>`).join('')}</div>
+  ${(()=>{const F=[['all','All'],['occupied','Occupied'],['construction','Under construction'],['lot','Vacant lots'],['overdue','Past due'],['nologin','No owner login'],['nophoto','Needs photo']];
+   return `<div class="filters big-only" role="group" aria-label="Filter properties">${F.map(([k,t])=>`<button data-act="b-pfilter" data-f="${k}" aria-pressed="${propFilter.status===k}">${t} (${c(k)})</button>`).join('')}</div>
+   <div class="sm-only"><label for="pfsel">Show</label><select id="pfsel">${F.map(([k,t])=>`<option value="${k}" ${propFilter.status===k?'selected':''}>${t} (${c(k)})</option>`).join('')}</select></div>`})()}
   <p class="muted" id="pcount"></p><div class="pgrid" id="pgrid"></div>`;
 }
 function renderPropGrid(){
   const list=BC.props.filter(propMatches);
   $('#pcount').textContent=`Showing ${list.length} of ${BC.props.length} homes`;
-  $('#pgrid').innerHTML=list.length?list.map(p=>{const b=BC.bal[p.id],pd=Number(b?.past_due||0),o=people(p).find(l=>l.relation!=='resident');return `<button class="pcard" data-act="b-prop" data-id="${p.id}">${houseArt(p,'thumb',BC.photos[p.photo_path])}<b>${esc(p.address)}</b><span class="meta"><span>${p.lot?'Lot '+esc(p.lot)+' · ':''}${esc(o?.members?.name?.split(' ').slice(-1)[0]||'No owner yet')}</span>${p.status!=='occupied'?statusPill(p.status):pd>0?`<span class="pill p-bad">Owes ${money0(pd)}</span>`:'<span class="pill p-ok">Current</span>'}</span></button>`}).join(''):`<p class="muted">${BC.props.length?'No homes match. Try clearing the search.':'No homes yet. Use Import list or Add a property.'}</p>`;
+  $('#pgrid').innerHTML=list.length?list.map(p=>{const b=BC.bal[p.id],pd=Number(b?.past_due||0),o=people(p).find(l=>l.relation!=='resident');return `<button class="pcard" data-act="b-prop" data-id="${p.id}">${houseArt(p,'thumb',BC.photos[p.photo_path])}<b>${esc(p.address)}</b><span class="meta"><span class="row" style="gap:.4rem">${p.lot?'<span class="lot">Lot '+esc(p.lot)+'</span>':''}<span>${esc(o?.members?.name?.split(' ').slice(-1)[0]||'No owner yet')}</span></span>${p.status!=='occupied'?statusPill(p.status):pd>0?`<span class="pill p-bad">Owes ${money0(pd)}</span>`:'<span class="pill p-ok">Current</span>'}</span></button>`}).join(''):`<p class="muted">${BC.props.length?'No homes match. Try clearing the search.':'No homes yet. Use Import list or Add a property.'}</p>`;
 }
-function wireProps(){$('#pq').oninput=e=>{propFilter.q=e.target.value;renderPropGrid()};$('#pstreet').onchange=e=>{propFilter.street=e.target.value;renderPropGrid()};renderPropGrid()}
+function wireProps(){const fs=$('#pfsel');if(fs)fs.onchange=e=>{propFilter.status=e.target.value;renderBoard()};$('#pq').oninput=e=>{propFilter.q=e.target.value;renderPropGrid()};$('#pstreet').onchange=e=>{propFilter.street=e.target.value;renderPropGrid()};renderPropGrid()}
 
 async function openProperty(id){
   const [p,charges,pays,iss,note,sale]=await Promise.all([
@@ -954,7 +996,7 @@ async function openCodes(oneId){
     <button type="submit">Create codes and download PDF</button></form>`,
   b=>{const list=b.querySelector('#cc-list'),qq=b.querySelector('#cc-q'),wrap=b.querySelector('#cc-pick'),cnt=b.querySelector('#cc-pickn');
     const shown=()=>{const t=qq.value.trim().toLowerCase();return built.filter(p=>!t||`${p.address} lot ${p.lot??''}`.toLowerCase().includes(t))};
-    const draw=()=>{list.innerHTML=shown().map(p=>`<label class="check"><input type="checkbox" value="${p.id}" ${picked.has(p.id)?'checked':''}><span>${esc(p.address)}${p.lot?` <span class="muted small">· Lot ${esc(p.lot)}</span>`:''}${hasLogin(p)?' <span class="pill p-ok">Signed up</span>':''}</span></label>`).join('')||'<p class="muted">No homes match.</p>';cnt.textContent=picked.size};
+    const draw=()=>{list.innerHTML=shown().map(p=>`<label class="check"><input type="checkbox" value="${p.id}" ${picked.has(p.id)?'checked':''}><span>${esc(p.address)}${p.lot?` <span class="lot">Lot ${esc(p.lot)}</span>`:''}${hasLogin(p)?' <span class="pill p-ok">Signed up</span>':''}</span></label>`).join('')||'<p class="muted">No homes match.</p>';cnt.textContent=picked.size};
     list.onchange=e=>{const c=e.target;if(c.checked)picked.add(c.value);else picked.delete(c.value);cnt.textContent=picked.size};
     qq.oninput=draw;b.querySelector('#cc-all').onclick=()=>{shown().forEach(p=>picked.add(p.id));draw()};b.querySelector('#cc-none').onclick=()=>{picked.clear();draw()};
     b.querySelectorAll('[name=cc-who]').forEach(r=>r.onchange=()=>{wrap.hidden=b.querySelector('[name=cc-who]:checked').value!=='pick'});
